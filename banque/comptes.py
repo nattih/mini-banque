@@ -1,3 +1,5 @@
+# module comptes
+
 # Les classes de comptes : Compte, CompteCourant, CompteEpargne
 
 class Compte :
@@ -26,7 +28,7 @@ class Compte :
             raise ValueError("Solde insuffisant")
         self._solde -= montant
 
-# 2- Ajouter CompteCourant
+# Ajouter CompteCourant
 
 class CompteCourant(Compte):
     def __init__(self, titulaire, solde=0, decouvert = 5000):
@@ -40,7 +42,7 @@ class CompteCourant(Compte):
             raise ValueError("Découvert dépassé")
         self._solde -= montant
 
-# 3 Ajouter CompteEpargne
+#  Ajouter CompteEpargne
 class CompteEpargne(Compte):
     def __init__(self, titulaire, solde=0, taux = 0.03):
         super().__init__(titulaire, solde)

@@ -1,6 +1,8 @@
+# module client
+
 # La classe Client : un nom + une liste de comptes
 
- #un client possede plusieurs comptes
+ # un client possede plusieurs comptes
 class Client :
     def __init__(self, nom):
         self.nom = nom
