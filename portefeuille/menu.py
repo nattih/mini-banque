@@ -2,9 +2,9 @@
 # menu console (déposer, retirer, voir le solde, quitter)
 # impport des modules nécessaires
 
-from banque.client import Client
-from banque.comptes import CompteCourant, CompteEpargne
-from banque.taux_change import convertir
+from portefeuille.clients import Client
+from portefeuille.comptes import CompteCourant, CompteEpargne
+from portefeuille.taux import convertir
 
 def menu():
         client = Client("Halidou")
