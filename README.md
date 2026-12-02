@@ -3,7 +3,7 @@
 Formateur : Arnaud ADJIMON F. 
 Apprenant : Halidou Natti
 
-# 🏦Mini-Banque Python
+# 🏦Mini-Banque (portefeuille)
 
 > Application console de simulation bancaire en Python POO
 > Projet de formation — Séance 2 : Structuration, Git, API
@@ -45,19 +45,20 @@ Ce projet met en pratique :
 
 ### Structure cible
 ```
-mini-banque-proj/
+portefeuille-proj/
 │
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
 ├── main.py                 ← point d'entrée
 │
-└── banque/                 ← package
+└── portefeuille/           ← package
     ├── __init__.py         ← marque le dossier comme package
-    ├── client.py           ← classe Client
+    ├── clients.py          ← classe Client
     ├── comptes.py          ← Compte, CompteCourant, CompteEpargne
     ├── menu.py             ← fonction menu()
-    └── taux_change.py      ← API de conversion
+    └── taux.py             ← API de conversion
+    └── virement.py         ← Compte, CompteCourant, CompteEpargne, API de conversion
 ```
 
 ### Diagramme des classes
@@ -100,10 +101,11 @@ mini-banque-proj/
 | Fichier | Rôle |
 |---|---|
 | `main.py` | Point d'entrée — lance `menu()` |
-| `banque/client.py` | Classe `Client` (nom + liste de comptes) |
-| `banque/comptes.py` | Classes `Compte`, `CompteCourant`, `CompteEpargne` |
-| `banque/menu.py` | Menu console avec toutes les options |
-| `banque/taux_change.py` | Conversion FCFA → EUR via API |
+| `portefeuille/clients.py` | Classe `Client` (nom + liste de comptes) |
+| `portefeuille/comptes.py` | Classes `Compte`, `CompteCourant`, `CompteEpargne` |
+| `portefeuille/menu.py` | Menu console avec toutes les options |
+| `portefeuille/taux.py` | Conversion FCFA → EUR via API |
+| `portefeuille/virement.py`                       | Vire    le montant entre deux comptes avec de  devise differentes                              |
 | `requirements.txt` | Liste des dépendances (`requests`) |
 | `.gitignore` | Fichiers à ne pas versionner |
 
@@ -121,11 +123,11 @@ mini-banque-proj/
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/TON_USERNAME/mini-banque.git
-cd mini-banque
+git clone https://github.com/nattih/portefeuille_proj.git
+cd portefeuille_proj
 
 # 2. Créer un environnement virtuel
-python -m venv venv
+python -m venv .venv
 
 # 3. Activer le venv
 # Windows PowerShell :
